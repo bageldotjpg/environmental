@@ -60,11 +60,6 @@ public class EnvironmentalItems {
 	public static final DeferredItem<Item> PINE_FURNACE_BOAT = ITEMS.createItem("pine_furnace_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.PINE_FURNACE_BOAT : () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> LARGE_PINE_BOAT = ITEMS.createItem("large_pine_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.LARGE_PINE_BOAT : () -> new Item(new Item.Properties()));
 
-	public static final DeferredItem<Item> CEDAR_BOAT = ITEMS.createItem("cedar_boat", () -> new BoatItem(false, EnvironmentalEnums.CEDAR_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
-	public static final DeferredItem<Item> CEDAR_CHEST_BOAT = ITEMS.createItem("cedar_chest_boat", () -> new BoatItem(true, EnvironmentalEnums.CEDAR_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
-	public static final DeferredItem<Item> CEDAR_FURNACE_BOAT = ITEMS.createItem("cedar_furnace_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.CEDAR_FURNACE_BOAT : () -> new Item(new Item.Properties()));
-	public static final DeferredItem<Item> LARGE_CEDAR_BOAT = ITEMS.createItem("large_cedar_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.LARGE_CEDAR_BOAT : () -> new Item(new Item.Properties()));
-
 	public static final DeferredItem<Item> WISTERIA_BOAT = ITEMS.createItem("wisteria_boat", () -> new BoatItem(false, EnvironmentalEnums.WISTERIA_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> WISTERIA_CHEST_BOAT = ITEMS.createItem("wisteria_chest_boat", () -> new BoatItem(true, EnvironmentalEnums.WISTERIA_BOAT_TYPE.getValue(), PropertyUtil.stacksOnce()));
 	public static final DeferredItem<Item> WISTERIA_FURNACE_BOAT = ITEMS.createItem("wisteria_furnace_boat", CompatUtil.boatload() ? EnvironmentalBoatTypes.WISTERIA_FURNACE_BOAT : () -> new Item(new Item.Properties()));
@@ -92,8 +87,6 @@ public class EnvironmentalItems {
 	public static final DeferredItem<Item> PINK_HIBISCUS = ITEMS.createItem("pink_hibiscus", () -> new HibiscusBlockItem(EnvironmentalBlocks.PINK_HIBISCUS.get(), EnvironmentalBlocks.PINK_WALL_HIBISCUS.get(), new Item.Properties()));
 	public static final DeferredItem<Item> MAGENTA_HIBISCUS = ITEMS.createItem("magenta_hibiscus", () -> new HibiscusBlockItem(EnvironmentalBlocks.MAGENTA_HIBISCUS.get(), EnvironmentalBlocks.MAGENTA_WALL_HIBISCUS.get(), new Item.Properties()));
 	public static final DeferredItem<Item> PURPLE_HIBISCUS = ITEMS.createItem("purple_hibiscus", () -> new HibiscusBlockItem(EnvironmentalBlocks.PURPLE_HIBISCUS.get(), EnvironmentalBlocks.PURPLE_WALL_HIBISCUS.get(), new Item.Properties()));
-
-	public static final DeferredItem<Item> BOG_IRON = ITEMS.createItem("bog_iron", () -> new Item(new Item.Properties()));
 
 	public static final DeferredItem<Item> KEEPER_ARMOR_TRIM_SMITHING_TEMPLATE = ITEMS.createItem("keeper_armor_trim_smithing_template", () -> SmithingTemplateItem.createArmorTrimTemplate(EnvironmentalTrimPatterns.KEEPER));
 
@@ -138,7 +131,6 @@ public class EnvironmentalItems {
 				.addItemsBefore(of(Items.LEATHER), YAK_HAIR)
 				.addItemsAfter(of(Items.CLAY_BALL), MUD_BALL)
 				.addItemsBefore(of(Items.STRING), CATTAIL_FLUFF)
-				.addItemsAfter(of(Items.RAW_IRON), BOG_IRON)
 				.addItemsAfter(of(Items.DUNE_ARMOR_TRIM_SMITHING_TEMPLATE), KEEPER_ARMOR_TRIM_SMITHING_TEMPLATE)
 				.tab(COMBAT)
 				.addItemsAfter(of(Items.EGG), MUD_BALL)
@@ -150,8 +142,6 @@ public class EnvironmentalItems {
 				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), WILLOW_FURNACE_BOAT, LARGE_WILLOW_BOAT)
 				.addItemsBefore(of(Items.BAMBOO_RAFT), PINE_BOAT, PINE_CHEST_BOAT)
 				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), PINE_FURNACE_BOAT, LARGE_PINE_BOAT)
-				.addItemsBefore(of(Items.BAMBOO_RAFT), CEDAR_BOAT, CEDAR_CHEST_BOAT)
-				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), CEDAR_FURNACE_BOAT, LARGE_CEDAR_BOAT)
 				.addItemsBefore(of(Items.BAMBOO_RAFT), PLUM_BOAT, PLUM_CHEST_BOAT)
 				.addItemsBefore(modLoaded(Items.BAMBOO_RAFT, CompatUtil.BOATLOAD), PLUM_FURNACE_BOAT, LARGE_PLUM_BOAT)
 				.addItemsBefore(of(Items.BAMBOO_RAFT), WISTERIA_BOAT, WISTERIA_CHEST_BOAT)

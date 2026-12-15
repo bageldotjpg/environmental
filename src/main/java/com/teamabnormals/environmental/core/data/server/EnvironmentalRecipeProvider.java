@@ -46,17 +46,12 @@ public class EnvironmentalRecipeProvider extends BlueprintRecipeProvider {
 		conversionRecipe(consumer, Items.RED_DYE, RED_LOTUS_FLOWER, "red_dye");
 		conversionRecipe(consumer, Items.WHITE_DYE, WHITE_LOTUS_FLOWER, "white_dye");
 		conversionRecipe(consumer, Items.ORANGE_DYE, TASSELFLOWER, "orange_dye");
-		conversionRecipe(consumer, Items.YELLOW_DYE, ESTUARY_MARIGOLD, "yellow_dye");
 		conversionRecipe(consumer, Items.MAGENTA_DYE, MAGENTA_HIBISCUS, "magenta_dye");
 		conversionRecipe(consumer, Items.ORANGE_DYE, ORANGE_HIBISCUS, "orange_dye");
 		conversionRecipe(consumer, Items.PINK_DYE, PINK_HIBISCUS, "pink_dye");
 		conversionRecipe(consumer, Items.YELLOW_DYE, YELLOW_HIBISCUS, "yellow_dye");
 		conversionRecipe(consumer, Items.RED_DYE, RED_HIBISCUS, "red_dye");
 		conversionRecipe(consumer, Items.PURPLE_DYE, PURPLE_HIBISCUS, "purple_dye");
-		conversionRecipe(consumer, Items.YELLOW_DYE, BLAZING_SUNFLOWER, "yellow_dye", 2);
-		conversionRecipe(consumer, Items.YELLOW_DYE, BEAMING_SUNFLOWER, "yellow_dye", 2);
-		conversionRecipe(consumer, Items.YELLOW_DYE, ECLIPSED_SUNFLOWER, "yellow_dye", 2);
-		conversionRecipe(consumer, Items.YELLOW_DYE, RADIANT_SUNFLOWER, "yellow_dye", 2);
 
 		WoodworksRecipeProvider.conditionalLeafPileRecipes(consumer, HIBISCUS_LEAVES, HIBISCUS_LEAF_PILE, Environmental.MOD_ID);
 
@@ -115,51 +110,6 @@ public class EnvironmentalRecipeProvider extends BlueprintRecipeProvider {
 		chiseled(consumer, RecipeCategory.BUILDING_BLOCKS, CHISELED_MUD_BRICKS, Blocks.MUD_BRICK_SLAB);
 		stonecutterRecipe(consumer, RecipeCategory.BUILDING_BLOCKS, CHISELED_MUD_BRICKS, Blocks.MUD_BRICKS);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BOG_IRON_BLOCK).define('#', EnvironmentalItems.BOG_IRON).pattern("##").pattern("##").unlockedBy("has_bog_iron", has(EnvironmentalItems.BOG_IRON)).save(consumer, Environmental.location(RecipeBuilder.getDefaultRecipeId(BOG_IRON_BLOCK).getPath()));
-		conversionRecipeBuilder(EnvironmentalItems.BOG_IRON, BOG_IRON_BLOCK, 4).group("bog_iron").save(consumer);
-		trimRecipes(consumer, EnvironmentalItems.KEEPER_ARMOR_TRIM_SMITHING_TEMPLATE, MUDDY_SANDSTONE);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, MUDDY_SAND, 2).requires(Blocks.MUD).requires(Blocks.SAND).unlockedBy("has_mud", has(Blocks.MUD)).save(consumer);
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(MUDDY_SAND), RecipeCategory.BUILDING_BLOCKS, MUDGLASS.asItem(), 0.1F, 200)
-				.unlockedBy("has_smelts_to_mudglass", has(MUDDY_SAND))
-				.save(consumer);
-		ClayworksRecipeProvider.bakingRecipe(consumer, RecipeCategory.BUILDING_BLOCKS, MUDDY_SAND, MUDGLASS, 0.1F, 100, Environmental.MOD_ID);
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, MUDGLASS_PANE, 16)
-				.define('#', MUDGLASS)
-				.pattern("###")
-				.pattern("###")
-				.unlockedBy("has_mudglass", has(MUDGLASS))
-				.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, MUDDY_SANDSTONE).define('#', MUDDY_SAND).pattern("##").pattern("##").unlockedBy("has_muddy_sandstone", has(MUDDY_SANDSTONE)).save(consumer, Environmental.location(getItemName(MUDDY_SANDSTONE)));
-		slabBuilder(RecipeCategory.BUILDING_BLOCKS, MUDDY_SANDSTONE_SLAB, Ingredient.of(MUDDY_SANDSTONE, CHISELED_MUDDY_SANDSTONE))
-				.unlockedBy("has_muddy_sandstone", has(MUDDY_SANDSTONE))
-				.unlockedBy("has_chiseled_muddy_sandstone", has(CHISELED_MUDDY_SANDSTONE))
-				.save(consumer);
-		stonecutterRecipe(consumer, RecipeCategory.BUILDING_BLOCKS, MUDDY_SANDSTONE_SLAB, MUDDY_SANDSTONE, 2);
-		stairBuilder(MUDDY_SANDSTONE_STAIRS, Ingredient.of(MUDDY_SANDSTONE, CHISELED_MUDDY_SANDSTONE, CUT_MUDDY_SANDSTONE))
-				.unlockedBy("has_muddy_sandstone", has(MUDDY_SANDSTONE))
-				.unlockedBy("has_chiseled_muddy_sandstone", has(CHISELED_MUDDY_SANDSTONE))
-				.unlockedBy("has_cut_muddy_sandstone", has(CUT_MUDDY_SANDSTONE))
-				.save(consumer);
-		stonecutterRecipe(consumer, RecipeCategory.BUILDING_BLOCKS, MUDDY_SANDSTONE_STAIRS, MUDDY_SANDSTONE);
-		wall(consumer, RecipeCategory.DECORATIONS, MUDDY_SANDSTONE_WALL, MUDDY_SANDSTONE);
-		stonecutterRecipe(consumer, RecipeCategory.DECORATIONS, MUDDY_SANDSTONE_WALL, MUDDY_SANDSTONE);
-		chiseledBuilder(RecipeCategory.BUILDING_BLOCKS, CHISELED_MUDDY_SANDSTONE, Ingredient.of(MUDDY_SANDSTONE_SLAB))
-				.unlockedBy("has_muddy_sandstone", has(MUDDY_SANDSTONE))
-				.unlockedBy("has_chiseled_muddy_sandstone", has(CHISELED_MUDDY_SANDSTONE))
-				.unlockedBy("has_cut_muddy_sandstone", has(CUT_MUDDY_SANDSTONE))
-				.save(consumer);
-		stonecutterRecipe(consumer, RecipeCategory.BUILDING_BLOCKS, CHISELED_MUDDY_SANDSTONE, MUDDY_SANDSTONE);
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(MUDDY_SANDSTONE), RecipeCategory.BUILDING_BLOCKS, SMOOTH_MUDDY_SANDSTONE.asItem(), 0.1F, 200).unlockedBy("has_muddy_sandstone", has(MUDDY_SANDSTONE)).save(consumer);
-		ClayworksRecipeProvider.bakingRecipe(consumer, RecipeCategory.BUILDING_BLOCKS, MUDDY_SANDSTONE, SMOOTH_MUDDY_SANDSTONE, 0.1F, 100, Environmental.MOD_ID);
-		generateRecipes(consumer, EnvironmentalBlockFamilies.SMOOTH_MUDDY_SANDSTONE_FAMILY);
-		stonecutterRecipe(consumer, RecipeCategory.BUILDING_BLOCKS, SMOOTH_MUDDY_SANDSTONE_SLAB, SMOOTH_MUDDY_SANDSTONE, 2);
-		stonecutterRecipe(consumer, RecipeCategory.BUILDING_BLOCKS, SMOOTH_MUDDY_SANDSTONE_STAIRS, SMOOTH_MUDDY_SANDSTONE, 1);
-		generateRecipes(consumer, EnvironmentalBlockFamilies.CUT_MUDDY_SANDSTONE_FAMILY);
-		cut(consumer, RecipeCategory.BUILDING_BLOCKS, CUT_MUDDY_SANDSTONE, MUDDY_SANDSTONE);
-		stonecutterRecipe(consumer, RecipeCategory.DECORATIONS, CUT_MUDDY_SANDSTONE, MUDDY_SANDSTONE);
-		stonecutterRecipe(consumer, RecipeCategory.BUILDING_BLOCKS, CUT_MUDDY_SANDSTONE_SLAB, MUDDY_SANDSTONE, 2);
-		stonecutterRecipe(consumer, RecipeCategory.BUILDING_BLOCKS, CUT_MUDDY_SANDSTONE_SLAB, CUT_MUDDY_SANDSTONE, 2);
-
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Blocks.BROWN_WOOL).define('#', EnvironmentalItems.YAK_HAIR).pattern("##").pattern("##").unlockedBy("has_yak_hair", has(EnvironmentalItems.YAK_HAIR)).save(consumer, Environmental.location(getItemName(Blocks.BROWN_WOOL)));
 		storageRecipes(consumer, RecipeCategory.MISC, EnvironmentalItems.YAK_HAIR, RecipeCategory.BUILDING_BLOCKS, YAK_HAIR_BLOCK);
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, YAK_HAIR_RUG).define('#', EnvironmentalItems.YAK_HAIR).pattern("###").unlockedBy("has_yak_hair", has(EnvironmentalItems.YAK_HAIR)).save(consumer);
@@ -191,18 +141,6 @@ public class EnvironmentalRecipeProvider extends BlueprintRecipeProvider {
 		WoodworksRecipeProvider.sawmillRecipes(consumer, EnvironmentalBlockFamilies.PINE_PLANKS_FAMILY, EnvironmentalItemTags.PINE_LOGS, PINE_BOARDS, PINE_LADDER, Environmental.MOD_ID);
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, WAXED_PINECONE).requires(PINECONE).requires(Items.HONEYCOMB).unlockedBy(getHasName(PINECONE), has(PINECONE)).save(consumer, getConversionRecipeName(WAXED_PINECONE, Items.HONEYCOMB));
-
-		generateRecipes(consumer, EnvironmentalBlockFamilies.CEDAR_PLANKS_FAMILY);
-		planksFromLogs(consumer, CEDAR_PLANKS, EnvironmentalItemTags.CEDAR_LOGS, 4);
-		woodFromLogs(consumer, CEDAR_WOOD, CEDAR_LOG);
-		woodFromLogs(consumer, STRIPPED_CEDAR_WOOD, STRIPPED_CEDAR_LOG);
-		hangingSign(consumer, CEDAR_HANGING_SIGNS.getFirst(), STRIPPED_CEDAR_LOG);
-		cabinet(consumer, CEDAR_CABINET, CEDAR_SLAB, CEDAR_TRAPDOOR);
-		shelf(consumer, CEDAR_SHELF, STRIPPED_CEDAR_LOG);
-		WoodworksRecipeProvider.conditionalLeafPileRecipes(consumer, CEDAR_LEAVES, CEDAR_LEAF_PILE, Environmental.MOD_ID);
-		BoatloadRecipeProvider.boatRecipes(consumer, EnvironmentalBoatTypes.CEDAR);
-		WoodworksRecipeProvider.baseRecipes(consumer, CEDAR_PLANKS, CEDAR_SLAB, CEDAR_BOARDS, CEDAR_BOOKSHELF, CHISELED_CEDAR_BOOKSHELF, CEDAR_LADDER, CEDAR_BEEHIVE, CEDAR_CHEST, TRAPPED_CEDAR_CHEST, Environmental.MOD_ID);
-		WoodworksRecipeProvider.sawmillRecipes(consumer, EnvironmentalBlockFamilies.CEDAR_PLANKS_FAMILY, EnvironmentalItemTags.CEDAR_LOGS, CEDAR_BOARDS, CEDAR_LADDER, Environmental.MOD_ID);
 
 		generateRecipes(consumer, EnvironmentalBlockFamilies.PLUM_PLANKS_FAMILY);
 		planksFromLogs(consumer, PLUM_PLANKS, EnvironmentalItemTags.PLUM_LOGS, 4);
@@ -237,8 +175,6 @@ public class EnvironmentalRecipeProvider extends BlueprintRecipeProvider {
 		BoatloadRecipeProvider.boatRecipes(consumer, EnvironmentalBoatTypes.WISTERIA);
 		WoodworksRecipeProvider.baseRecipes(consumer, WISTERIA_PLANKS, WISTERIA_SLAB, WISTERIA_BOARDS, WISTERIA_BOOKSHELF, CHISELED_WISTERIA_BOOKSHELF, WISTERIA_LADDER, WISTERIA_BEEHIVE, WISTERIA_CHEST, TRAPPED_WISTERIA_CHEST, Environmental.MOD_ID);
 		WoodworksRecipeProvider.sawmillRecipes(consumer, EnvironmentalBlockFamilies.WISTERIA_PLANKS_FAMILY, EnvironmentalItemTags.WISTERIA_LOGS, WISTERIA_BOARDS, WISTERIA_LADDER, Environmental.MOD_ID);
-
-		carpet(consumer, SMOOTHCAP_MOSS, SMOOTHCAP_MOSS_BLOCK);
 
 		if (CompatUtil.farmersDelight()) FDRecipeProvider.addRecipes(consumer);
 	}

@@ -2,7 +2,10 @@ package com.teamabnormals.environmental.core.registry.datapack;
 
 import com.google.common.collect.ImmutableList;
 import com.teamabnormals.environmental.common.block.CartwheelBlock;
-import com.teamabnormals.environmental.common.levelgen.feature.configurations.*;
+import com.teamabnormals.environmental.common.levelgen.feature.configurations.BestNoisesSelectorFeatureConfiguration;
+import com.teamabnormals.environmental.common.levelgen.feature.configurations.CupLichenPatchConfiguration;
+import com.teamabnormals.environmental.common.levelgen.feature.configurations.DwarfSpruceConfiguration;
+import com.teamabnormals.environmental.common.levelgen.feature.configurations.FallenLeavesConfiguration;
 import com.teamabnormals.environmental.common.levelgen.treedecorators.*;
 import com.teamabnormals.environmental.core.Environmental;
 import com.teamabnormals.environmental.core.other.tags.EnvironmentalBlockTags;
@@ -101,10 +104,6 @@ public class EnvironmentalConfiguredFeatures {
 	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_PINE_BARRENS = createKey("trees_pine_barrens");
 	public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_OLD_GROWTH_PINE_BARRENS = createKey("trees_old_growth_pine_barrens");
 
-	public static final ResourceKey<ConfiguredFeature<?, ?>> CEDAR = createKey("cedar");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> SWAMPY_CEDAR = createKey("swampy_cedar");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> CEDAR_BEES_005 = createKey("cedar_bees_005");
-
 	public static final ResourceKey<ConfiguredFeature<?, ?>> GRAINY_COARSE_DIRT = createKey("grainy_coarse_dirt");
 	public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_DIRT_ON_STONE = createKey("coarse_dirt_on_stone");
 	public static final ResourceKey<ConfiguredFeature<?, ?>> SMALL_COARSE_DIRT_ON_STONE = createKey("small_coarse_dirt_on_stone");
@@ -119,20 +118,6 @@ public class EnvironmentalConfiguredFeatures {
 	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_CUP_LICHEN = createKey("patch_cup_lichen");
 	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_CUP_LICHEN_SMALL = createKey("patch_cup_lichen_small");
 
-	public static final ResourceKey<ConfiguredFeature<?, ?>> MUDDY_SAND = createKey("muddy_sand");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> CEDAR_BOG_ORE = createKey("cedar_bog_ore");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> CEDAR_SWAMP_HUMMOCKS = createKey("cedar_swamp_hummocks");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> MUDDY_EDGES = createKey("muddy_edges");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> SHRUB_PATCH = createKey("shrub_patch");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> CEDAR_SWAMP_SHRUB_PATCH = createKey("cedar_swamp_shrub_patch");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> CEDAR_SWAMP_RIVER_SHRUB_PATCH = createKey("cedar_swamp_river_shrub_patch");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_CEDAR_SWAMP_FERN = createKey("patch_cedar_swamp_fern");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> TREE_LICHEN = createKey("tree_lichen");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> TREE_LICHEN_UNCOMMON = createKey("tree_lichen_uncommon");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> TREE_LICHEN_CEDAR_SWAMP = createKey("tree_lichen_cedar_swamp");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> SMOOTHCAP_MOSS_CEDAR_SWAMP = createKey("smoothcap_moss_cedar_swamp");
-
-	public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_ESTUARY_MARIGOLD = createKey("flower_estuary_marigold");
 	public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_CORNFLOWER = createKey("flower_cornflower");
 	public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_DIANTHUS = createKey("flower_dianthus");
 	public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_BLUEBELL = createKey("flower_bluebell");
@@ -175,7 +160,6 @@ public class EnvironmentalConfiguredFeatures {
 	public static final ResourceKey<ConfiguredFeature<?, ?>> SEAGRASS_MID = createKey("seagrass_mid");
 
 	public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
 		HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
 		HolderGetter<NoiseParameters> noises = context.lookup(Registries.NOISE);
 
@@ -234,10 +218,6 @@ public class EnvironmentalConfiguredFeatures {
 		register(context, TREES_PINE_BARRENS, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(TreePlacements.SPRUCE_CHECKED), 0.2F)), placedFeatures.getOrThrow(EnvironmentalPlacedFeatures.PINE)));
 		register(context, TREES_OLD_GROWTH_PINE_BARRENS, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(TreePlacements.SPRUCE_CHECKED), 0.15F)), placedFeatures.getOrThrow(EnvironmentalPlacedFeatures.TALL_PINE_WITH_PODZOL)));
 
-		register(context, CEDAR, EnvironmentalFeatures.CEDAR_TREE.get(), Configs.CEDAR);
-		register(context, SWAMPY_CEDAR, EnvironmentalFeatures.CEDAR_TREE.get(), Configs.SWAMPY_CEDAR);
-		register(context, CEDAR_BEES_005, EnvironmentalFeatures.CEDAR_TREE.get(), Configs.CEDAR_BEES_005);
-
 		register(context, GRAINY_COARSE_DIRT, EnvironmentalFeatures.GRAINY_COARSE_DIRT.get(), new ProbabilityFeatureConfiguration(0.1F));
 		register(context, COARSE_DIRT_ON_STONE, EnvironmentalFeatures.COARSE_DIRT_ON_STONE.get(), NoneFeatureConfiguration.NONE);
 		register(context, SMALL_COARSE_DIRT_ON_STONE, EnvironmentalFeatures.SMALL_COARSE_DIRT_ON_STONE.get(), NoneFeatureConfiguration.NONE);
@@ -252,20 +232,6 @@ public class EnvironmentalConfiguredFeatures {
 		register(context, PATCH_CUP_LICHEN, EnvironmentalFeatures.CUP_LICHEN_PATCH.get(), new CupLichenPatchConfiguration(64, 3, 2));
 		register(context, PATCH_CUP_LICHEN_SMALL, EnvironmentalFeatures.CUP_LICHEN_PATCH.get(), new CupLichenPatchConfiguration(32, 2, 2));
 
-		register(context, SHRUB_PATCH, EnvironmentalFeatures.SHRUB_PATCH.get(), new ShrubPatchConfiguration(1, true, false, false));
-		register(context, CEDAR_SWAMP_SHRUB_PATCH, EnvironmentalFeatures.SHRUB_PATCH.get(), new ShrubPatchConfiguration(1, true, true, true));
-		register(context, CEDAR_SWAMP_RIVER_SHRUB_PATCH, EnvironmentalFeatures.SHRUB_PATCH.get(), new ShrubPatchConfiguration(1, true, true, false));
-		register(context, MUDDY_SAND, EnvironmentalFeatures.MUDDY_SAND.get(), NoneFeatureConfiguration.NONE);
-		register(context, CEDAR_BOG_ORE, EnvironmentalFeatures.SUSPICIOUS_MUDDY_SAND.get(), NoneFeatureConfiguration.NONE);
-		register(context, CEDAR_SWAMP_HUMMOCKS, EnvironmentalFeatures.CEDAR_SWAMP_HUMMOCKS.get(), NoneFeatureConfiguration.NONE);
-		register(context, MUDDY_EDGES, EnvironmentalFeatures.MUDDY_EDGES.get(), NoneFeatureConfiguration.NONE);
-		register(context, TREE_LICHEN, EnvironmentalFeatures.TREE_LICHEN.get(), new TreeLichenConfiguration(1.0F, false));
-		register(context, TREE_LICHEN_UNCOMMON, EnvironmentalFeatures.TREE_LICHEN.get(), new TreeLichenConfiguration(0.5F, false));
-		register(context, TREE_LICHEN_CEDAR_SWAMP, EnvironmentalFeatures.TREE_LICHEN.get(), new TreeLichenConfiguration(1.0F, true));
-		register(context, SMOOTHCAP_MOSS_CEDAR_SWAMP, EnvironmentalFeatures.SMOOTHCAP_MOSS.get(), NoneFeatureConfiguration.NONE);
-		register(context, PATCH_CEDAR_SWAMP_FERN, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(Blocks.LARGE_FERN.defaultBlockState()).add(Blocks.FERN.defaultBlockState()).build()))));
-
-		register(context, FLOWER_ESTUARY_MARIGOLD, Feature.FLOWER, new RandomPatchConfiguration(64, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(EnvironmentalBlocks.ESTUARY_MARIGOLD.get())))));
 		register(context, FLOWER_CORNFLOWER, Feature.FLOWER, new RandomPatchConfiguration(64, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.CORNFLOWER)))));
 		register(context, FLOWER_DIANTHUS, Feature.FLOWER, new RandomPatchConfiguration(64, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(EnvironmentalBlocks.DIANTHUS.get())))));
 		register(context, FLOWER_BLUEBELL, Feature.FLOWER, new RandomPatchConfiguration(128, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(EnvironmentalBlocks.BLUEBELL.get())))));
@@ -374,10 +340,6 @@ public class EnvironmentalConfiguredFeatures {
 		public static final TreeConfiguration TALL_PINE = createTallPine().decorators(List.of(PINECONE)).build();
 		public static final TreeConfiguration TALL_PINE_WITH_PODZOL = createTallPine().decorators(List.of(PINECONE, PinePodzolDecorator.INSTANCE)).build();
 
-		public static final TreeConfiguration CEDAR = createCedar(3, 1).decorators(List.of(SuspiciousMuddySandDecorator.INSTANCE)).build();
-		public static final TreeConfiguration SWAMPY_CEDAR = NoiseBeehivesTreeConfiguration.noised(createCedar(7, 1).decorators(List.of(CedarPodzolDecorator.INSTANCE)).build());
-		public static final TreeConfiguration CEDAR_BEES_005 = createCedar(3, 1).decorators(List.of(BEEHIVE_005, PinePodzolDecorator.INSTANCE)).build();
-
 		private static TreeConfigurationBuilder createPlum() {
 			return createCustomTree(EnvironmentalBlocks.PLUM_LOG.get(), new StraightTrunkPlacer(4, 2, 0), EnvironmentalBlocks.PLUM_LEAVES.get());
 		}
@@ -396,10 +358,6 @@ public class EnvironmentalConfiguredFeatures {
 
 		private static TreeConfigurationBuilder createTallPine() {
 			return createCustomTree(EnvironmentalBlocks.PINE_LOG.get(), new StraightTrunkPlacer(16, 3, 1), EnvironmentalBlocks.PINE_LEAVES.get());
-		}
-
-		private static TreeConfigurationBuilder createCedar(int heightExtraA, int heightExtraB) {
-			return createCustomTree(EnvironmentalBlocks.CEDAR_LOG.get(), new StraightTrunkPlacer(13, heightExtraA, heightExtraB), EnvironmentalBlocks.CEDAR_LEAVES.get());
 		}
 
 		private static TreeConfigurationBuilder createWhiteWisteria() {
@@ -441,7 +399,7 @@ public class EnvironmentalConfiguredFeatures {
 		private static TreeDecorator fallenLeavesDecorator(BlockState leafPileState) {
 			return new FallenLeavesDecorator(BlockStateProvider.simple(leafPileState.setValue(PipeBlock.DOWN, true)), 4, 3);
 		}
-		
+
 		private static TreeConfiguration.TreeConfigurationBuilder createStraightBlobTree(Block p_195147_, Block p_195148_, int p_195149_, int p_195150_, int p_195151_, int p_195152_) {
 			return new TreeConfiguration.TreeConfigurationBuilder(BlockStateProvider.simple(p_195147_), new StraightTrunkPlacer(p_195149_, p_195150_, p_195151_), BlockStateProvider.simple(p_195148_), new BlobFoliagePlacer(ConstantInt.of(p_195152_), ConstantInt.of(0), 3), new TwoLayersFeatureSize(1, 0, 1));
 		}

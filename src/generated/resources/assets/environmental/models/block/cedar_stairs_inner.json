@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "environmental:block/cedar_planks",
-    "side": "environmental:block/cedar_planks",
-    "top": "environmental:block/cedar_planks"
-  }
-}

@@ -23,7 +23,7 @@ public class PineSaplingBlock extends SaplingBlock {
 			level.setBlock(pos, state.cycle(STAGE), 4);
 		} else {
 			BlockState belowState = level.getBlockState(pos.below());
-			TreeGrower treeGrower = belowState.is(Blocks.PODZOL) || belowState.is(EnvironmentalBlocks.MUDDY_PODZOL) ? this.tallTreeGrower : this.treeGrower;
+			TreeGrower treeGrower = belowState.is(Blocks.PODZOL) ? this.tallTreeGrower : this.treeGrower;
 			treeGrower.growTree(level, level.getChunkSource().getGenerator(), pos, state, random);
 		}
 	}

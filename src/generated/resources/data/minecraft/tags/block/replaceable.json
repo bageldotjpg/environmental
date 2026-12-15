@@ -9,18 +9,11 @@
     "environmental:giant_tall_grass",
     "environmental:mycelium_sprouts",
     "environmental:cup_lichen",
-    "environmental:shrub",
-    "environmental:flowering_shrub",
-    "environmental:smoothcap_moss",
     "environmental:bird_of_paradise",
     "environmental:pink_delphinium",
     "environmental:blue_delphinium",
     "environmental:purple_delphinium",
     "environmental:white_delphinium",
-    "environmental:cactus_bobble",
-    "environmental:beaming_sunflower",
-    "environmental:blazing_sunflower",
-    "environmental:eclipsed_sunflower",
-    "environmental:radiant_sunflower"
+    "environmental:cactus_bobble"
   ]
 }

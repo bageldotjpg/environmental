@@ -5,7 +5,6 @@ import com.google.common.collect.ImmutableSet;
 import com.teamabnormals.environmental.common.block.CattailBlock;
 import com.teamabnormals.environmental.common.block.CupLichenBlock;
 import com.teamabnormals.environmental.common.block.DwarfSpruceHeadBlock;
-import com.teamabnormals.environmental.common.block.ShrubBlock;
 import com.teamabnormals.environmental.core.Environmental;
 import com.teamabnormals.environmental.core.other.EnvironmentalLootTables;
 import com.teamabnormals.environmental.core.registry.EnvironmentalItems;
@@ -109,7 +108,6 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.dropSelf(RED_LOTUS_FLOWER.get());
 			this.dropSelf(WHITE_LOTUS_FLOWER.get());
 			this.dropSelf(TASSELFLOWER.get());
-			this.dropSelf(ESTUARY_MARIGOLD.get());
 			this.dropSelf(YELLOW_HIBISCUS.get());
 			this.dropSelf(ORANGE_HIBISCUS.get());
 			this.dropSelf(RED_HIBISCUS.get());
@@ -128,11 +126,6 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.add(PURPLE_DELPHINIUM.get(), (block) -> createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
 			this.add(WHITE_DELPHINIUM.get(), (block) -> createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
 
-			this.add(BLAZING_SUNFLOWER.get(), (block) -> createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-			this.add(BEAMING_SUNFLOWER.get(), (block) -> createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-			this.add(ECLIPSED_SUNFLOWER.get(), (block) -> createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-			this.add(RADIANT_SUNFLOWER.get(), (block) -> createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-
 			this.dropPottedContents(POTTED_CARTWHEEL.get());
 			this.dropPottedContents(POTTED_BLUEBELL.get());
 			this.dropPottedContents(POTTED_VIOLET.get());
@@ -140,7 +133,6 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.dropPottedContents(POTTED_RED_LOTUS_FLOWER.get());
 			this.dropPottedContents(POTTED_WHITE_LOTUS_FLOWER.get());
 			this.dropPottedContents(POTTED_TASSELFLOWER.get());
-			this.dropPottedContents(POTTED_ESTUARY_MARIGOLD.get());
 			this.dropPottedContents(POTTED_YELLOW_HIBISCUS.get());
 			this.dropPottedContents(POTTED_ORANGE_HIBISCUS.get());
 			this.dropPottedContents(POTTED_RED_HIBISCUS.get());
@@ -154,8 +146,6 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.dropPottedContents(POTTED_WHITE_DELPHINIUM.get());
 			this.dropPottedContents(POTTED_CATTAIL.get());
 			this.dropPottedContents(POTTED_CUP_LICHEN.get());
-			this.dropPottedContents(POTTED_SHRUB.get());
-			this.dropPottedContents(POTTED_FLOWERING_SHRUB.get());
 			this.dropPottedContents(POTTED_DWARF_SPRUCE.get());
 
 			this.dropSelf(DIRT_BRICKS.get());
@@ -172,23 +162,6 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.dropSelf(CHISELED_MUD_BRICKS.get());
 			this.dropSelf(SLABFISH_EFFIGY.get());
 
-			this.add(MUDDY_PODZOL.get(), block -> this.createSingleItemTableWithSilkTouch(block, Blocks.MUD));
-			this.dropWhenSilkTouch(MUDGLASS.get());
-			this.dropWhenSilkTouch(MUDGLASS_PANE.get());
-			this.dropSelf(MUDDY_SAND.get());
-			this.add(SUSPICIOUS_MUDDY_SAND.get(), noDrop());
-			this.dropSelf(MUDDY_SANDSTONE.get());
-			this.dropSelf(MUDDY_SANDSTONE_STAIRS.get());
-			this.dropSelf(MUDDY_SANDSTONE_WALL.get());
-			this.add(MUDDY_SANDSTONE_SLAB.get(), this::createSlabItemTable);
-			this.dropSelf(CHISELED_MUDDY_SANDSTONE.get());
-			this.dropSelf(CUT_MUDDY_SANDSTONE.get());
-			this.add(CUT_MUDDY_SANDSTONE_SLAB.get(), this::createSlabItemTable);
-			this.dropSelf(SMOOTH_MUDDY_SANDSTONE.get());
-			this.dropSelf(SMOOTH_MUDDY_SANDSTONE_STAIRS.get());
-			this.add(SMOOTH_MUDDY_SANDSTONE_SLAB.get(), this::createSlabItemTable);
-			this.add(BOG_IRON_BLOCK.get(), block -> this.createBogIronBlockDrops(block, enchantments));
-
 			this.dropSelf(GRASS_THATCH.get());
 			this.dropSelf(GRASS_THATCH_STAIRS.get());
 			this.add(GRASS_THATCH_SLAB.get(), this::createSlabItemTable);
@@ -203,8 +176,6 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.dropOther(DIRT_PATH.get(), Blocks.DIRT);
 			this.dropOther(MYCELIUM_PATH.get(), Blocks.DIRT);
 			this.dropOther(PODZOL_PATH.get(), Blocks.DIRT);
-			this.dropOther(MUD_PATH.get(), Blocks.MUD);
-			this.dropOther(MUDDY_PODZOL_PATH.get(), Blocks.MUD);
 			this.add(CATTAIL_SPROUT.get(), block -> createCattailDrops(block, EnvironmentalItems.CATTAIL_FLUFF.get()));
 			this.add(CATTAIL.get(), block -> createCattailDrops(block, block));
 			this.add(CATTAIL_STALK.get(), noDrop());
@@ -216,11 +187,6 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.add(DUCKWEED.get(), BlockLootSubProvider::createShearsOnlyDrop);
 			this.add(GIANT_TALL_GRASS.get(), (block) -> createDoublePlantWithOtherDrop(block, Blocks.SHORT_GRASS, Items.WHEAT_SEEDS, 3, 0.125F));
 			this.add(CUP_LICHEN.get(), this::createCupLichenDrops);
-			this.add(TREE_LICHEN.get(), this::createAge3Drops);
-			this.add(SHRUB.get(), this::createShrubDrops);
-			this.add(FLOWERING_SHRUB.get(), this::createShrubDrops);
-			this.add(SMOOTHCAP_MOSS.get(), this::createAge3Drops);
-			this.dropSelf(SMOOTHCAP_MOSS_BLOCK.get());
 			this.add(CACTUS_BOBBLE.get(), noDrop());
 
 			this.add(DWARF_SPRUCE.get(), (block) -> createDwarfSpruceDrops(block, true));
@@ -303,35 +269,6 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.add(PINE_CABINET.get(), this::createNameableBlockEntityTable);
 			this.dropSelf(PINE_SHELF.get());
 			this.add(PINE_LEAVES.get(), (block) -> createLeavesDrops(block, PINE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
-
-			this.dropSelf(CEDAR_PLANKS.get());
-			this.dropSelf(CEDAR_LOG.get());
-			this.dropSelf(CEDAR_WOOD.get());
-			this.dropSelf(STRIPPED_CEDAR_LOG.get());
-			this.dropSelf(STRIPPED_CEDAR_WOOD.get());
-			this.dropSelf(CEDAR_SIGNS.getFirst().get());
-			this.dropSelf(CEDAR_HANGING_SIGNS.getFirst().get());
-			this.dropSelf(CEDAR_PRESSURE_PLATE.get());
-			this.dropSelf(CEDAR_TRAPDOOR.get());
-			this.dropSelf(CEDAR_BUTTON.get());
-			this.dropSelf(CEDAR_STAIRS.get());
-			this.dropSelf(CEDAR_FENCE.get());
-			this.dropSelf(CEDAR_FENCE_GATE.get());
-			this.dropSelf(CEDAR_BOARDS.get());
-			this.add(CEDAR_LEAF_PILE.get(), this::createLeafPileDrops);
-			this.dropSelf(CEDAR_SAPLING.get());
-			this.dropPottedContents(POTTED_CEDAR_SAPLING.get());
-			this.dropSelf(CEDAR_LADDER.get());
-			this.add(CEDAR_SLAB.get(), this::createSlabItemTable);
-			this.add(CEDAR_DOOR.get(), this::createDoorTable);
-			this.add(CEDAR_BEEHIVE.get(), this::createBeeHiveDrop);
-			this.add(CEDAR_CHEST.get(), this::createNameableBlockEntityTable);
-			this.add(TRAPPED_CEDAR_CHEST.get(), this::createNameableBlockEntityTable);
-			this.add(CEDAR_BOOKSHELF.get(), (block) -> createSingleItemTableWithSilkTouch(block, Items.BOOK, ConstantValue.exactly(3.0F)));
-			this.dropWhenSilkTouch(CHISELED_CEDAR_BOOKSHELF.get());
-			this.add(CEDAR_CABINET.get(), this::createNameableBlockEntityTable);
-			this.dropSelf(CEDAR_SHELF.get());
-			this.add(CEDAR_LEAVES.get(), (block) -> createLeavesDrops(block, CEDAR_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
 			this.dropSelf(PLUM_PLANKS.get());
 			this.dropSelf(PLUM_LOG.get());
@@ -427,35 +364,9 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 			this.add(WHITE_HANGING_WISTERIA_LEAVES.get(), BlockLootSubProvider::createShearsOnlyDrop);
 		}
 
-		protected LootTable.Builder createBogIronBlockDrops(Block block, RegistryLookup<Enchantment> enchantments) {
-			var silkTouch = this.hasSilkTouch();
-			var doesNotHaveSilkTouch = silkTouch.invert();
-			var uniformFortuneBonus = ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE));
-			return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-					.add(LootItem.lootTableItem(block).when(silkTouch))
-					.add(LootItem.lootTableItem(EnvironmentalItems.BOG_IRON)
-							.apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
-							.apply(uniformFortuneBonus)
-							.apply(LimitCount.limitCount(IntRange.range(1, 3)))
-							.when(doesNotHaveSilkTouch)
-					)
-			).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(Items.IRON_NUGGET)
-					.apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 6.0F)))
-					.apply(uniformFortuneBonus)
-					.apply(LimitCount.limitCount(IntRange.range(1, 9)))
-					.when(doesNotHaveSilkTouch)
-			));
-		}
-
 		protected LootTable.Builder createCupLichenDrops(Block block) {
 			return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(applyExplosionDecay(block, LootItem.lootTableItem(block).apply(List.of(2, 3, 4), (cups) -> {
 				return SetItemCountFunction.setCount(ConstantValue.exactly((float) cups.intValue())).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CupLichenBlock.CUPS, cups)));
-			}))));
-		}
-
-		protected LootTable.Builder createAge3Drops(Block block) {
-			return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(applyExplosionDecay(block, LootItem.lootTableItem(block).apply(List.of(0, 1, 2, 3), (age) -> {
-				return SetItemCountFunction.setCount(ConstantValue.exactly((float) age.intValue() + 1.0F)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlockStateProperties.AGE_3, age)));
 			}))));
 		}
 
@@ -497,18 +408,6 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 		protected LootTable.Builder createDoublePlantWithOtherDrop(Block block, Block grass, Item drop, int count, float chance) {
 			LootPoolEntryContainer.Builder<?> builder = LootItem.lootTableItem(grass).apply(SetItemCountFunction.setCount(ConstantValue.exactly(count))).when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR))).otherwise(applyExplosionCondition(block, LootItem.lootTableItem(drop)).when(LootItemRandomChanceCondition.randomChance(chance)));
 			return LootTable.lootTable().withPool(LootPool.lootPool().add(builder).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER))).when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER))), new BlockPos(0, 1, 0)))).withPool(LootPool.lootPool().add(builder).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER))).when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER))), new BlockPos(0, -1, 0))));
-		}
-
-		protected LootTable.Builder createShrubDrops(Block block) {
-			return LootTable.lootTable()
-					.withPool(this.applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-							.add(LootItem.lootTableItem(block))
-					)).withPool(this.applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-							.add(LootItem.lootTableItem(block).when(AnyOfCondition.anyOf(
-									LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ShrubBlock.PART, ShrubBlock.Part.MIDDLE)),
-									LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ShrubBlock.PART, ShrubBlock.Part.TOP).hasProperty(ShrubBlock.SIZE, 3))
-							))))
-					);
 		}
 
 		@Override
@@ -617,21 +516,6 @@ public class EnvironmentalLootTableProvider extends LootTableProvider {
 
 			consumer.accept(EnvironmentalLootTables.LOG_CABIN_DISPENSER, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(Items.CARVED_PUMPKIN))));
 			consumer.accept(EnvironmentalLootTables.LOG_CABIN_DROPPER, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(PINE_SAPLING.get()))));
-
-			consumer.accept(EnvironmentalLootTables.CEDAR_BOG_ORE, LootTable.lootTable()
-					.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-							.add(LootItem.lootTableItem(EnvironmentalItems.BOG_IRON).setWeight(26))
-							.add(LootItem.lootTableItem(Items.BROWN_DYE).setWeight(15))
-							.add(LootItem.lootTableItem(BOG_IRON_BLOCK).setWeight(3))
-							.add(LootItem.lootTableItem(EnvironmentalItems.KEEPER_ARMOR_TRIM_SMITHING_TEMPLATE.get()))
-					)
-			);
-			consumer.accept(EnvironmentalLootTables.CEDAR_TREE_SUSPICIOUS_SAND, LootTable.lootTable()
-					.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
-							.add(LootItem.lootTableItem(Items.BROWN_DYE).setWeight(3))
-							.add(LootItem.lootTableItem(EnvironmentalItems.BOG_IRON).setWeight(2))
-					)
-			);
 		}
 	}
 }

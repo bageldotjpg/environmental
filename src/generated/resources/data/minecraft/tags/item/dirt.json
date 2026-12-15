@@ -7,10 +7,6 @@
     "environmental:dirt_tiles",
     "environmental:dirt_tile_stairs",
     "environmental:dirt_tile_slab",
-    "environmental:dirt_tile_wall",
-    "environmental:muddy_sand",
-    "environmental:suspicious_muddy_sand",
-    "environmental:muddy_podzol",
-    "environmental:smoothcap_moss_block"
+    "environmental:dirt_tile_wall"
   ]
 }

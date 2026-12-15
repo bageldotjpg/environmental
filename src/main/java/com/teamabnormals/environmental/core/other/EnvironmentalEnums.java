@@ -26,13 +26,6 @@ public class EnvironmentalEnums {
 			(Supplier<Item>) () -> EnvironmentalItems.PLUM_CHEST_BOAT.get(),
 			(Supplier<Item>) () -> Items.STICK, false);
 
-	public static final EnumProxy<Type> CEDAR_BOAT_TYPE = new EnumProxy<>(Boat.Type.class,
-			(Supplier<Block>) () -> EnvironmentalBlocks.CEDAR_PLANKS.get(),
-			EnvironmentalProperties.CEDAR_WOOD_TYPE.name(),
-			(Supplier<Item>) () -> EnvironmentalItems.CEDAR_BOAT.get(),
-			(Supplier<Item>) () -> EnvironmentalItems.CEDAR_CHEST_BOAT.get(),
-			(Supplier<Item>) () -> Items.STICK, false);
-
 	public static final EnumProxy<Type> WISTERIA_BOAT_TYPE = new EnumProxy<>(Boat.Type.class,
 			(Supplier<Block>) () -> EnvironmentalBlocks.WISTERIA_PLANKS.get(),
 			EnvironmentalProperties.WISTERIA_WOOD_TYPE.name(),

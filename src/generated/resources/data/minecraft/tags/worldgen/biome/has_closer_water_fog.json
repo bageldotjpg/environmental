@@ -1,7 +1,5 @@
 {
   "values": [
-    "environmental:marsh",
-    "environmental:cedar_swamp",
-    "environmental:cedar_river"
+    "environmental:marsh"
   ]
 }

@@ -93,29 +93,7 @@ public class EnvironmentalEvents {
 	private static final List<Pair<TagKey<Block>, Supplier<? extends Block>>> FLATTENABLES = List.of(
 			Pair.of(EnvironmentalBlockTags.DIRT_PATHABLE, EnvironmentalBlocks.DIRT_PATH),
 			Pair.of(EnvironmentalBlockTags.PODZOL_PATHABLE, EnvironmentalBlocks.PODZOL_PATH),
-			Pair.of(EnvironmentalBlockTags.MYCELIUM_PATHABLE, EnvironmentalBlocks.MYCELIUM_PATH),
-			Pair.of(EnvironmentalBlockTags.MUD_PATHABLE, EnvironmentalBlocks.MUD_PATH),
-			Pair.of(EnvironmentalBlockTags.MUDDY_PODZOL_PATHABLE, EnvironmentalBlocks.MUDDY_PODZOL_PATH));
-
-	static {
-		DataUtil.registerAlternativeDispenseBehavior(new DataUtil.AlternativeDispenseBehavior(Environmental.MOD_ID, Items.POTION, (source, stack) -> {
-			return stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER) && source.level().getBlockState(source.pos().relative(source.state().getValue(DispenserBlock.FACING))).is(Blocks.PODZOL);
-		}, new DefaultDispenseItemBehavior() {
-			@Override
-			public ItemStack execute(BlockSource source, ItemStack stack) {
-				ServerLevel serverLevel = source.level();
-				BlockPos pos = source.pos();
-				BlockPos relativePos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-				for (int i = 0; i < 5; i++) {
-					serverLevel.sendParticles(ParticleTypes.SPLASH, (double) pos.getX() + serverLevel.random.nextDouble(), pos.getY() + 1, (double) pos.getZ() + serverLevel.random.nextDouble(), 1, 0.0, 0.0, 0.0, 1.0);
-				}
-				serverLevel.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-				serverLevel.gameEvent(null, GameEvent.FLUID_PLACE, pos);
-				serverLevel.setBlockAndUpdate(relativePos, EnvironmentalBlocks.MUDDY_PODZOL.get().defaultBlockState());
-				return this.consumeWithRemainder(source, stack, new ItemStack(Items.GLASS_BOTTLE));
-			}
-		}));
-	}
+			Pair.of(EnvironmentalBlockTags.MYCELIUM_PATHABLE, EnvironmentalBlocks.MYCELIUM_PATH));
 
 	@SubscribeEvent
 	public static void onLivingSpawn(FinalizeSpawnEvent event) {
@@ -219,22 +197,6 @@ public class EnvironmentalEvents {
 				event.setCanceled(true);
 				break;
 			}
-		} else if (event.getFace() != Direction.DOWN && state.is(Blocks.PODZOL) && stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER)) {
-			level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 1.0F, 1.0F);
-			player.setItemInHand(event.getHand(), ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
-			player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
-			if (!level.isClientSide) {
-				ServerLevel serverlevel = (ServerLevel) level;
-				for (int i = 0; i < 5; i++) {
-					serverlevel.sendParticles(ParticleTypes.SPLASH, (double) pos.getX() + level.random.nextDouble(), pos.getY() + 1, (double) pos.getZ() + level.random.nextDouble(), 1, 0.0, 0.0, 0.0, 1.0);
-				}
-			}
-
-			level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-			level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
-			level.setBlockAndUpdate(pos, EnvironmentalBlocks.MUDDY_PODZOL.get().defaultBlockState());
-			event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
-			event.setCanceled(true);
 		}
 	}
 

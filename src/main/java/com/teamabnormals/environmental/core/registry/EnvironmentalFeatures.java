@@ -1,7 +1,10 @@
 package com.teamabnormals.environmental.core.registry;
 
 import com.teamabnormals.environmental.common.levelgen.feature.*;
-import com.teamabnormals.environmental.common.levelgen.feature.configurations.*;
+import com.teamabnormals.environmental.common.levelgen.feature.configurations.BestNoisesSelectorFeatureConfiguration;
+import com.teamabnormals.environmental.common.levelgen.feature.configurations.CupLichenPatchConfiguration;
+import com.teamabnormals.environmental.common.levelgen.feature.configurations.DwarfSpruceConfiguration;
+import com.teamabnormals.environmental.common.levelgen.feature.configurations.FallenLeavesConfiguration;
 import com.teamabnormals.environmental.core.Environmental;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -29,25 +32,16 @@ public class EnvironmentalFeatures {
 	public static final DeferredHolder<Feature<?>, Feature<DwarfSpruceConfiguration>> DWARF_SPRUCE = FEATURES.register("dwarf_spruce", () -> new DwarfSpruceFeature(DwarfSpruceConfiguration.CODEC));
 
 	public static final DeferredHolder<Feature<?>, Feature<CupLichenPatchConfiguration>> CUP_LICHEN_PATCH = FEATURES.register("cup_lichen_patch", () -> new CupLichenPatchFeature(CupLichenPatchConfiguration.CODEC));
-	public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MUDDY_SAND = FEATURES.register("muddy_sand", () -> new MuddySandFeature(NoneFeatureConfiguration.CODEC));
-	public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SUSPICIOUS_MUDDY_SAND = FEATURES.register("suspicious_muddy_sand", () -> new SuspiciousMuddySandFeature(NoneFeatureConfiguration.CODEC));
-	public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> CEDAR_SWAMP_HUMMOCKS = FEATURES.register("cedar_swamp_hummocks", () -> new CedarSwampHummocksFeature(NoneFeatureConfiguration.CODEC));
-	public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MUDDY_EDGES = FEATURES.register("muddy_edges", () -> new MuddyEdgesFeature(NoneFeatureConfiguration.CODEC));
-	public static final DeferredHolder<Feature<?>, Feature<ShrubPatchConfiguration>> SHRUB_PATCH = FEATURES.register("shrub_patch", () -> new ShrubPatchFeature(ShrubPatchConfiguration.CODEC));
-	public static final DeferredHolder<Feature<?>, Feature<TreeLichenConfiguration>> TREE_LICHEN = FEATURES.register("tree_lichen", () -> new TreeLichenFeature(TreeLichenConfiguration.CODEC));
-	public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SMOOTHCAP_MOSS = FEATURES.register("smoothcap_moss", () -> new SmoothcapMossFeature(NoneFeatureConfiguration.CODEC));
 
 	public static final DeferredHolder<Feature<?>, Feature<TreeConfiguration>> WEEPING_WILLOW_TREE = FEATURES.register("weeping_willow_tree", () -> new WeepingWillowTreeFeature(TreeConfiguration.CODEC));
 	public static final DeferredHolder<Feature<?>, Feature<TreeConfiguration>> PLUM_TREE = FEATURES.register("plum_tree", () -> new PlumTreeFeature(TreeConfiguration.CODEC));
 	public static final DeferredHolder<Feature<?>, Feature<TreeConfiguration>> WISTERIA_TREE = FEATURES.register("wisteria_tree", () -> new WisteriaTreeFeature(TreeConfiguration.CODEC));
 	public static final DeferredHolder<Feature<?>, Feature<TreeConfiguration>> PINE_TREE = FEATURES.register("pine_tree", () -> new PineTreeFeature(TreeConfiguration.CODEC));
 	public static final DeferredHolder<Feature<?>, Feature<TreeConfiguration>> PINE_TREE_ON_STONE = FEATURES.register("pine_tree_on_stone", () -> new PineTreeOnStoneFeature(TreeConfiguration.CODEC));
-	public static final DeferredHolder<Feature<?>, Feature<TreeConfiguration>> CEDAR_TREE = FEATURES.register("cedar_tree", () -> new CedarTreeFeature(NoiseBeehivesTreeConfiguration.CODEC));
 
 	public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> WILLOW_TREE_PLACER = FEATURES.register("willow_tree_placer", () -> new WillowTreePlacerFeature(NoneFeatureConfiguration.CODEC));
 
 	public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> ZEBRA_DAZZLE = FEATURES.register("zebra_dazzle", () -> new ZebraDazzleFeature(NoneFeatureConfiguration.CODEC));
 
-	public static final DeferredHolder<Feature<?>, Feature<NoiseSelectorFeatureConfiguration>> NOISE_SELECTOR = FEATURES.register("noise_selector", () -> new NoiseSelectorFeature(NoiseSelectorFeatureConfiguration.CODEC));
 	public static final DeferredHolder<Feature<?>, Feature<BestNoisesSelectorFeatureConfiguration>> MULTI_NOISE_SELECTOR = FEATURES.register("best_noises_selector", () -> new BestNoisesSelectorFeature(BestNoisesSelectorFeatureConfiguration.CODEC));
 }

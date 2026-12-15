@@ -1,4 +1,18 @@
-* Fixed Zebras not being affected by Thorns when they kick you
-* Fixed Crate of Duck Eggs being named incorrectly
-* Fixed Raw Duck missing `#c:foods/food_poisoning` tag
-* Made Pinecone Golems configurable
+- Added support for Vanilla Backport's Shelves
+- Added support for Farmer's Delight's Cabinets
+- Pine Barrens stone raisers now uses a tag
+- Made water in Pine biomes a bit darker
+- Zebroids no longer play ambient sounds when kicking
+- Updated Boatload, Woodworks, and Gallery support
+- Updated some textures
+- Added a tag for Biomes where Slabfish can become ghosts
+- Fixed some threading issues with stone raising; should improve compatibility with C2ME
+- Fixed log error mentioning a missing hit sound for Zebras
+- Fixed some issues with Pink Petals and added a config
+- Fixed incorrectly ordered dirt tiles in Creative
+- Fixed missing lang entry for Potted Dwarf Spruce
+- Fixed Koi fish not preventing zombie sieges
+- Fixed some bone meal interactions not consuming bone meal
+- Fixed Smooth Mud not being obtainable from baking
+- Fixed Deer being unable to spawn on Podzol
+- Fixed some crashes & issues with advancement modifiers

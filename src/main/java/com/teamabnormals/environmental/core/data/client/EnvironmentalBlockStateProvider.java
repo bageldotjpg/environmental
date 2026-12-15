@@ -5,12 +5,10 @@ import com.teamabnormals.environmental.common.block.CattailBlock;
 import com.teamabnormals.environmental.common.block.CattailStalkBlock;
 import com.teamabnormals.environmental.core.Environmental;
 import com.teamabnormals.environmental.core.other.EnvironmentalBlockFamilies;
-import com.teamabnormals.environmental.core.registry.EnvironmentalBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoublePlantBlock;
-import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
@@ -34,15 +32,6 @@ public class EnvironmentalBlockStateProvider extends BlueprintBlockStateProvider
 	protected void registerStatesAndModels() {
 		this.blockFamily(EnvironmentalBlockFamilies.DIRT_BRICK_FAMILY);
 		this.blockFamily(EnvironmentalBlockFamilies.DIRT_TILE_FAMILY);
-
-		this.brushableBlock(EnvironmentalBlocks.SUSPICIOUS_MUDDY_SAND);
-		this.blockFamily(EnvironmentalBlockFamilies.SMOOTH_MUDDY_SANDSTONE_FAMILY);
-		this.block(MUDGLASS);
-		this.paneBlock((IronBarsBlock) MUDGLASS_PANE.get(), this.modLoc("block/mudglass"), this.modLoc("block/mudglass_pane_side"));
-		this.generatedItem(MUDGLASS_PANE.get(), this.modLoc("block/mudglass"));
-		this.block(BOG_IRON_BLOCK);
-
-		this.block(SMOOTHCAP_MOSS_BLOCK);
 
 		this.blockFamily(EnvironmentalBlockFamilies.WILLOW_PLANKS_FAMILY);
 		this.logBlocks(WILLOW_LOG, WILLOW_WOOD);
@@ -68,17 +57,6 @@ public class EnvironmentalBlockStateProvider extends BlueprintBlockStateProvider
 
 		this.cubeColumnBlock(PINECONE);
 		this.cubeColumnBlock(WAXED_PINECONE, PINECONE);
-
-		this.blockFamily(EnvironmentalBlockFamilies.CEDAR_PLANKS_FAMILY);
-		this.logBlocks(CEDAR_LOG, CEDAR_WOOD);
-		this.logBlocks(STRIPPED_CEDAR_LOG, STRIPPED_CEDAR_WOOD);
-		this.hangingSignBlocks(STRIPPED_CEDAR_LOG, CEDAR_HANGING_SIGNS);
-		this.leavesBlocks(CEDAR_LEAVES, CEDAR_LEAF_PILE);
-		this.crossBlockWithPot(CEDAR_SAPLING, POTTED_CEDAR_SAPLING);
-		this.woodworksBlocks(CEDAR_PLANKS, CEDAR_BOARDS, CEDAR_LADDER, CEDAR_BOOKSHELF, CEDAR_BEEHIVE, CEDAR_CHEST, TRAPPED_CEDAR_CHEST);
-		this.chiseledBookshelfBlock(CHISELED_CEDAR_BOOKSHELF, ALTERNATE_BOOKSHELF_POSITIONS);
-		this.shelfBlock(CEDAR_SHELF, STRIPPED_CEDAR_LOG);
-		this.cabinetBlock(CEDAR_CABINET);
 
 		this.blockFamily(EnvironmentalBlockFamilies.PLUM_PLANKS_FAMILY);
 		this.logBlocks(PLUM_LOG, PLUM_WOOD);
@@ -131,14 +109,8 @@ public class EnvironmentalBlockStateProvider extends BlueprintBlockStateProvider
 		this.crossBlockWithPot(DIANTHUS, POTTED_DIANTHUS);
 		this.crossBlockWithPot(VIOLET, POTTED_VIOLET);
 		this.crossBlockWithPot(TASSELFLOWER, POTTED_TASSELFLOWER);
-		this.crossBlockWithPot(ESTUARY_MARIGOLD, POTTED_ESTUARY_MARIGOLD);
 		this.crossBlockWithPot(WHITE_LOTUS_FLOWER, POTTED_WHITE_LOTUS_FLOWER);
 		this.crossBlockWithPot(RED_LOTUS_FLOWER, POTTED_RED_LOTUS_FLOWER);
-
-		this.sunflower(BLAZING_SUNFLOWER);
-		this.sunflower(BEAMING_SUNFLOWER);
-		this.sunflower(ECLIPSED_SUNFLOWER);
-		this.sunflower(RADIANT_SUNFLOWER);
 	}
 
 	public void cubeColumnBlock(DeferredBlock<Block> block) {

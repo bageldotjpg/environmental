@@ -2,7 +2,6 @@ package com.teamabnormals.environmental.core.other;
 
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.biome.OverworldBiomes;
-import net.minecraft.data.worldgen.placement.AquaticPlacements;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
@@ -20,7 +19,6 @@ public class EnvironmentalGeneration {
 		BiomeDefaultFeatures.addDefaultMushrooms(generation);
 		BiomeDefaultFeatures.addSwampExtraVegetation(generation);
 		generation.addFeature(Decoration.VEGETAL_DECORATION, TREES_MARSH);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, FLOWER_ESTUARY_MARIGOLD);
 		generation.addFeature(Decoration.VEGETAL_DECORATION, FLOWER_CORNFLOWER);
 		generation.addFeature(Decoration.VEGETAL_DECORATION, FLOWER_DIANTHUS);
 		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_WATERLILY_MARSH);
@@ -91,7 +89,6 @@ public class EnvironmentalGeneration {
 		else
 			generation.addFeature(Decoration.VEGETAL_DECORATION, snowy ? PATCH_GRASS_SNOWY_PINE_BARRENS : PATCH_GRASS_PINE_BARRENS);
 		BiomeDefaultFeatures.addDefaultExtraVegetation(generation);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, TREE_LICHEN_UNCOMMON);
 	}
 
 	public static void pineSlopes(BiomeGenerationSettings.Builder generation) {
@@ -107,70 +104,5 @@ public class EnvironmentalGeneration {
 		BiomeDefaultFeatures.addDefaultExtraVegetation(generation);
 		BiomeDefaultFeatures.addExtraEmeralds(generation);
 		BiomeDefaultFeatures.addInfestedStone(generation);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, TREE_LICHEN_UNCOMMON);
-	}
-
-	public static void cedarSwamp(BiomeGenerationSettings.Builder generation) {
-		OverworldBiomes.globalOverworldGeneration(generation);
-		BiomeDefaultFeatures.addDefaultOres(generation);
-		generation.addFeature(Decoration.LOCAL_MODIFICATIONS, CEDAR_SWAMP_HUMMOCKS);
-		generation.addFeature(Decoration.LOCAL_MODIFICATIONS, MUDDY_EDGES);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, AquaticPlacements.SEAGRASS_SWAMP);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_CEDAR_SWAMP_FERN);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, TREES_CEDAR_SWAMP);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, TREES_CEDAR_SWAMP_EXTRA);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, TREE_LICHEN_CEDAR_SWAMP);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, SMOOTHCAP_MOSS_CEDAR_SWAMP);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, HUGE_BROWN_MUSHROOM_CEDAR_SWAMP);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, HUGE_RED_MUSHROOM_CEDAR_SWAMP);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, CEDAR_SWAMP_RIVER_SHRUB_PATCH);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, CEDAR_SWAMP_SHRUB_PATCH);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_BROWN_MUSHROOM_CEDAR_SWAMP);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_RED_MUSHROOM_CEDAR_SWAMP);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_WATERLILY_CEDAR_SWAMP);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, CATTAILS_DENSE);
-	}
-
-	public static void cedarCreek(BiomeGenerationSettings.Builder generation, boolean edge) {
-		OverworldBiomes.globalOverworldGeneration(generation);
-		BiomeDefaultFeatures.addDefaultOres(generation);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, AquaticPlacements.SEAGRASS_RIVER);
-		if (edge) {
-			generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_WATERLILY_CEDAR_RIVER);
-			generation.addFeature(Decoration.VEGETAL_DECORATION, CATTAILS_DENSE);
-			generation.addFeature(Decoration.VEGETAL_DECORATION, TREES_CEDAR_RIVER);
-			generation.addFeature(Decoration.VEGETAL_DECORATION, SHRUB_PATCH);
-		} else {
-			generation.addFeature(Decoration.VEGETAL_DECORATION, TREES_CEDAR_RIVER);
-		}
-		generation.addFeature(Decoration.VEGETAL_DECORATION, TREE_LICHEN);
-		generation.addFeature(Decoration.LOCAL_MODIFICATIONS, MUDDY_SAND);
-		generation.addFeature(Decoration.UNDERGROUND_ORES, CEDAR_BOG_ORE);
-	}
-
-	public static void cedarRiverine(BiomeGenerationSettings.Builder generation) {
-		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_CUP_LICHEN);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_CUP_LICHEN_SMALL);
-		BiomeDefaultFeatures.addFerns(generation);
-		BiomeDefaultFeatures.addDefaultOres(generation);
-		BiomeDefaultFeatures.addDefaultSoftDisks(generation);
-		BiomeDefaultFeatures.addDefaultFlowers(generation);
-		generation.addFeature(Decoration.LOCAL_MODIFICATIONS, SMALL_COARSE_DIRT_ON_STONE);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, FALLEN_PINE_TREE);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, TREES_PINE_RIVER);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, VegetationPlacements.BROWN_MUSHROOM_TAIGA);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, VegetationPlacements.RED_MUSHROOM_TAIGA);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, DWARF_SPRUCE);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, DWARF_SPRUCE_THICKET);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_GRASS_OLD_GROWTH_PINE_BARRENS);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_GRASS_PINE_BARRENS);
-		BiomeDefaultFeatures.addDefaultExtraVegetation(generation);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, PATCH_WATERLILY_CEDAR_RIVER);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, CATTAILS_DENSE);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, TREES_CEDAR_RIVER);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, SHRUB_PATCH);
-		generation.addFeature(Decoration.VEGETAL_DECORATION, TREE_LICHEN);
-		generation.addFeature(Decoration.LOCAL_MODIFICATIONS, MUDDY_SAND);
-		generation.addFeature(Decoration.UNDERGROUND_ORES, CEDAR_BOG_ORE);
 	}
 }

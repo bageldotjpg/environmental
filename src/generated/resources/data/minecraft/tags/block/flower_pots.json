@@ -2,7 +2,6 @@
   "values": [
     "environmental:potted_willow_sapling",
     "environmental:potted_pine_sapling",
-    "environmental:potted_cedar_sapling",
     "environmental:potted_pink_wisteria_sapling",
     "environmental:potted_blue_wisteria_sapling",
     "environmental:potted_purple_wisteria_sapling",
@@ -17,7 +16,6 @@
     "environmental:potted_red_lotus_flower",
     "environmental:potted_white_lotus_flower",
     "environmental:potted_tasselflower",
-    "environmental:potted_estuary_marigold",
     "environmental:potted_yellow_hibiscus",
     "environmental:potted_orange_hibiscus",
     "environmental:potted_red_hibiscus",
@@ -31,8 +29,6 @@
     "environmental:potted_white_delphinium",
     "environmental:potted_cattail",
     "environmental:potted_cup_lichen",
-    "environmental:potted_shrub",
-    "environmental:potted_flowering_shrub",
     "environmental:potted_dwarf_spruce"
   ]
 }

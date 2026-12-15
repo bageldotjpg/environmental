@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "environmental:block/cedar_cabinet_front_open",
-    "side": "environmental:block/cedar_cabinet_side",
-    "top": "environmental:block/cedar_cabinet_top"
-  }
-}

@@ -5,8 +5,6 @@
     "environmental:willow_leaf_pile",
     "environmental:pine_leaves",
     "environmental:pine_leaf_pile",
-    "environmental:cedar_leaves",
-    "environmental:cedar_leaf_pile",
     "environmental:wisteria_leaves",
     "environmental:wisteria_leaf_pile",
     "environmental:pink_wisteria_leaves",
@@ -39,7 +37,6 @@
     "environmental:duckweed_thatch_slab",
     "environmental:duckweed_thatch_stairs",
     "environmental:hibiscus_leaves",
-    "environmental:hibiscus_leaf_pile",
-    "environmental:smoothcap_moss_block"
+    "environmental:hibiscus_leaf_pile"
   ]
 }

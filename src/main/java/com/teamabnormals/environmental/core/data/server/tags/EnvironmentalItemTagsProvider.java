@@ -21,7 +21,8 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import java.util.concurrent.CompletableFuture;
 
-import static com.teamabnormals.environmental.core.registry.EnvironmentalBlocks.*;
+import static com.teamabnormals.environmental.core.registry.EnvironmentalBlocks.CATTAIL;
+import static com.teamabnormals.environmental.core.registry.EnvironmentalBlocks.DIANTHUS;
 import static com.teamabnormals.environmental.core.registry.EnvironmentalItems.*;
 
 public class EnvironmentalItemTagsProvider extends BlueprintItemTagsProvider {
@@ -35,7 +36,6 @@ public class EnvironmentalItemTagsProvider extends BlueprintItemTagsProvider {
 	public void addTags(Provider provider) {
 		this.copy(EnvironmentalBlockTags.WILLOW_LOGS, EnvironmentalItemTags.WILLOW_LOGS);
 		this.copy(EnvironmentalBlockTags.PINE_LOGS, EnvironmentalItemTags.PINE_LOGS);
-		this.copy(EnvironmentalBlockTags.CEDAR_LOGS, EnvironmentalItemTags.CEDAR_LOGS);
 		this.copy(EnvironmentalBlockTags.WISTERIA_LOGS, EnvironmentalItemTags.WISTERIA_LOGS);
 		this.copy(EnvironmentalBlockTags.PLUM_LOGS, EnvironmentalItemTags.PLUM_LOGS);
 		this.tag(EnvironmentalItemTags.DUCK_FOOD).add(Items.SEAGRASS, EnvironmentalItems.DUCKWEED.get()).addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "crops/rice"));
@@ -63,26 +63,19 @@ public class EnvironmentalItemTagsProvider extends BlueprintItemTagsProvider {
 		this.copy(BlockTags.SLABS, ItemTags.SLABS);
 		this.copy(BlockTags.WALLS, ItemTags.WALLS);
 		this.copy(BlockTags.STAIRS, ItemTags.STAIRS);
-		this.tag(ItemTags.SMALL_FLOWERS).add(EnvironmentalBlocks.CARTWHEEL.get().asItem(), EnvironmentalBlocks.BLUEBELL.get().asItem(), EnvironmentalBlocks.VIOLET.get().asItem(), EnvironmentalBlocks.DIANTHUS.get().asItem(), EnvironmentalBlocks.RED_LOTUS_FLOWER.get().asItem(), EnvironmentalBlocks.WHITE_LOTUS_FLOWER.get().asItem(), EnvironmentalBlocks.TASSELFLOWER.get().asItem(), EnvironmentalBlocks.ESTUARY_MARIGOLD.get().asItem(), EnvironmentalBlocks.YELLOW_HIBISCUS.get().asItem(), EnvironmentalBlocks.ORANGE_HIBISCUS.get().asItem(), EnvironmentalBlocks.RED_HIBISCUS.get().asItem(), EnvironmentalBlocks.PINK_HIBISCUS.get().asItem(), EnvironmentalBlocks.MAGENTA_HIBISCUS.get().asItem(), EnvironmentalBlocks.PURPLE_HIBISCUS.get().asItem());
+		this.tag(ItemTags.SMALL_FLOWERS).add(EnvironmentalBlocks.CARTWHEEL.get().asItem(), EnvironmentalBlocks.BLUEBELL.get().asItem(), EnvironmentalBlocks.VIOLET.get().asItem(), EnvironmentalBlocks.DIANTHUS.get().asItem(), EnvironmentalBlocks.RED_LOTUS_FLOWER.get().asItem(), EnvironmentalBlocks.WHITE_LOTUS_FLOWER.get().asItem(), EnvironmentalBlocks.TASSELFLOWER.get().asItem(), EnvironmentalBlocks.YELLOW_HIBISCUS.get().asItem(), EnvironmentalBlocks.ORANGE_HIBISCUS.get().asItem(), EnvironmentalBlocks.RED_HIBISCUS.get().asItem(), EnvironmentalBlocks.PINK_HIBISCUS.get().asItem(), EnvironmentalBlocks.MAGENTA_HIBISCUS.get().asItem(), EnvironmentalBlocks.PURPLE_HIBISCUS.get().asItem());
 		this.copy(BlockTags.TALL_FLOWERS, ItemTags.TALL_FLOWERS);
 		this.copy(BlockTags.DAMPENS_VIBRATIONS, ItemTags.DAMPENS_VIBRATIONS);
-		this.tag(ItemTags.BOATS).add(WILLOW_BOAT.get(), PINE_BOAT.get(), CEDAR_BOAT.get(), WISTERIA_BOAT.get(), PLUM_BOAT.get());
-		this.tag(ItemTags.CHEST_BOATS).add(WILLOW_CHEST_BOAT.get(), PINE_CHEST_BOAT.get(), CEDAR_BOAT.get(), WISTERIA_CHEST_BOAT.get(), PLUM_CHEST_BOAT.get());
-		this.tag(BlueprintItemTags.FURNACE_BOATS).add(WILLOW_FURNACE_BOAT.get(), PINE_FURNACE_BOAT.get(), CEDAR_FURNACE_BOAT.get(), WISTERIA_FURNACE_BOAT.get(), PLUM_FURNACE_BOAT.get());
-		this.tag(BlueprintItemTags.LARGE_BOATS).add(LARGE_WILLOW_BOAT.get(), LARGE_PINE_BOAT.get(), LARGE_CEDAR_BOAT.get(), LARGE_WISTERIA_BOAT.get(), LARGE_PLUM_BOAT.get());
+		this.tag(ItemTags.BOATS).add(WILLOW_BOAT.get(), PINE_BOAT.get(), WISTERIA_BOAT.get(), PLUM_BOAT.get());
+		this.tag(ItemTags.CHEST_BOATS).add(WILLOW_CHEST_BOAT.get(), PINE_CHEST_BOAT.get(), WISTERIA_CHEST_BOAT.get(), PLUM_CHEST_BOAT.get());
+		this.tag(BlueprintItemTags.FURNACE_BOATS).add(WILLOW_FURNACE_BOAT.get(), PINE_FURNACE_BOAT.get(), WISTERIA_FURNACE_BOAT.get(), PLUM_FURNACE_BOAT.get());
+		this.tag(BlueprintItemTags.LARGE_BOATS).add(LARGE_WILLOW_BOAT.get(), LARGE_PINE_BOAT.get(), LARGE_WISTERIA_BOAT.get(), LARGE_PLUM_BOAT.get());
 		this.tag(Tags.Items.MUSIC_DISCS).add(MUSIC_DISC_LEAVING_HOME.get(), MUSIC_DISC_SLABRAVE.get());
 		this.tag(ItemTags.TRIM_TEMPLATES).add(KEEPER_ARMOR_TRIM_SMITHING_TEMPLATE.get());
-		this.tag(ItemTags.TRIM_MATERIALS).add(BOG_IRON.get());
 		this.tag(ItemTags.FISHES).add(KOI.get());
-
-		this.copy(Tags.Blocks.GLASS_BLOCKS, Tags.Items.GLASS_BLOCKS);
-		this.copy(Tags.Blocks.GLASS_PANES, Tags.Items.GLASS_PANES);
 
 		this.copy(BlockTags.DIRT, ItemTags.DIRT);
 		this.tag(EnvironmentalItemTags.CONVERTABLE_TO_MUD).add(Blocks.DIRT.asItem(), Blocks.COARSE_DIRT.asItem(), Blocks.ROOTED_DIRT.asItem());
-		this.tag(Tags.Items.SANDSTONE_BLOCKS).add(MUDDY_SANDSTONE.get().asItem(), CUT_MUDDY_SANDSTONE.get().asItem(), CHISELED_MUDDY_SANDSTONE.get().asItem(), SMOOTH_MUDDY_SANDSTONE.get().asItem());
-		this.tag(Tags.Items.SANDSTONE_STAIRS).add(MUDDY_SANDSTONE_STAIRS.get().asItem(), SMOOTH_MUDDY_SANDSTONE_STAIRS.get().asItem());
-		this.tag(Tags.Items.SANDSTONE_SLABS).add(MUDDY_SANDSTONE_SLAB.get().asItem(), CUT_MUDDY_SANDSTONE_SLAB.get().asItem(), SMOOTH_MUDDY_SANDSTONE_SLAB.get().asItem());
 
 		this.copy(EnvironmentalBlockTags.STORAGE_BLOCKS_CHERRY, EnvironmentalItemTags.STORAGE_BLOCKS_CHERRY);
 		this.copy(EnvironmentalBlockTags.STORAGE_BLOCKS_PLUM, EnvironmentalItemTags.STORAGE_BLOCKS_PLUM);

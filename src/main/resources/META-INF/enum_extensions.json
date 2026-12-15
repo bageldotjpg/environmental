@@ -20,15 +20,6 @@
     },
     {
       "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
-      "name": "ENVIRONMENTAL_CEDAR",
-      "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
-      "parameters": {
-        "class": "com/teamabnormals/environmental/core/other/EnvironmentalEnums",
-        "field": "CEDAR_BOAT_TYPE"
-      }
-    },
-    {
-      "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
       "name": "ENVIRONMENTAL_WISTERIA",
       "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
       "parameters": {

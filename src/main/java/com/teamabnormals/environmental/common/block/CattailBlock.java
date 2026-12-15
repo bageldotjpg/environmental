@@ -158,7 +158,7 @@ public class CattailBlock extends BushBlock implements SimpleWaterloggedBlock, B
 
 	public boolean canGrowFluff(ServerLevel level, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
-		return state.is(Blocks.MUD) || state.is(EnvironmentalBlocks.MUDDY_SAND);
+		return state.is(Blocks.MUD);
 	}
 
 	@Override

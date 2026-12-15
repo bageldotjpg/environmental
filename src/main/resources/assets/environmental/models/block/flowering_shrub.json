@@ -1,8 +1,0 @@
-{
-  "parent": "environmental:block/cross_overlayed",
-  "textures": {
-    "cross": "environmental:block/shrub",
-    "overlay": "environmental:block/shrub_overlay",
-    "overlay2": "environmental:block/shrub_flowers"
-  }
-}

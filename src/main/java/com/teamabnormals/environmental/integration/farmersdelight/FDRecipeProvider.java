@@ -56,11 +56,6 @@ public abstract class FDRecipeProvider extends EnvironmentalRecipeProvider {
 		stripLogForBark(output, PINE_LOG, STRIPPED_PINE_LOG);
 		stripLogForBark(output, PINE_WOOD, STRIPPED_PINE_WOOD);
 
-		salvagePlankFromFurniture(output, EnvironmentalProperties.CEDAR_WOOD_TYPE, CEDAR_PLANKS, List.of(CEDAR_DOOR, CEDAR_TRAPDOOR, CEDAR_SIGNS.getFirst(), CEDAR_HANGING_SIGNS.getFirst(), CEDAR_FENCE, CEDAR_FENCE_GATE, CEDAR_PRESSURE_PLATE, CEDAR_BUTTON, EnvironmentalItems.CEDAR_BOAT, CEDAR_CABINET));
-		salvageBlockFromVehicle(output, EnvironmentalBoatTypes.CEDAR);
-		stripLogForBark(output, CEDAR_LOG, STRIPPED_CEDAR_LOG);
-		stripLogForBark(output, CEDAR_WOOD, STRIPPED_CEDAR_WOOD);
-
 		salvagePlankFromFurniture(output, EnvironmentalProperties.WISTERIA_WOOD_TYPE, WISTERIA_PLANKS, List.of(WISTERIA_DOOR, WISTERIA_TRAPDOOR, WISTERIA_SIGNS.getFirst(), WISTERIA_HANGING_SIGNS.getFirst(), WISTERIA_FENCE, WISTERIA_FENCE_GATE, WISTERIA_PRESSURE_PLATE, WISTERIA_BUTTON, EnvironmentalItems.WISTERIA_BOAT, WISTERIA_CABINET));
 		salvageBlockFromVehicle(output, EnvironmentalBoatTypes.WISTERIA);
 		stripLogForBark(output, WISTERIA_LOG, STRIPPED_WISTERIA_LOG);

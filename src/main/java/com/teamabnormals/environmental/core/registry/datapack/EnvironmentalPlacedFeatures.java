@@ -1,7 +1,7 @@
 package com.teamabnormals.environmental.core.registry.datapack;
 
 import com.google.common.collect.ImmutableList;
-import com.teamabnormals.environmental.common.levelgen.feature.placement.*;
+import com.teamabnormals.environmental.common.levelgen.feature.placement.NoiseDensityPlacement;
 import com.teamabnormals.environmental.core.Environmental;
 import com.teamabnormals.environmental.core.registry.EnvironmentalBlocks;
 import net.minecraft.core.BlockPos;
@@ -9,8 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.data.worldgen.features.TreeFeatures;
-import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
@@ -18,7 +16,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.ClampedInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.*;
@@ -36,7 +33,6 @@ public class EnvironmentalPlacedFeatures {
 	public static final ResourceKey<PlacedFeature> PATCH_DUCKWEED = createKey("patch_duckweed");
 	public static final ResourceKey<PlacedFeature> PATCH_DUCKWEED_SWAMP = createKey("patch_duckweed_swamp");
 
-	public static final ResourceKey<PlacedFeature> FLOWER_ESTUARY_MARIGOLD = createKey("flower_estuary_marigold");
 	public static final ResourceKey<PlacedFeature> FLOWER_CORNFLOWER = createKey("flower_cornflower");
 	public static final ResourceKey<PlacedFeature> FLOWER_DIANTHUS = createKey("flower_dianthus");
 	public static final ResourceKey<PlacedFeature> FLOWER_BLUEBELL = createKey("flower_bluebell");
@@ -106,11 +102,6 @@ public class EnvironmentalPlacedFeatures {
 	public static final ResourceKey<PlacedFeature> FALLEN_PINE_TREE = createKey("fallen_pine_tree");
 	public static final ResourceKey<PlacedFeature> FALLEN_TALL_PINE_TREE = createKey("fallen_tall_pine_tree");
 
-	public static final ResourceKey<PlacedFeature> CEDAR = createKey("cedar");
-	public static final ResourceKey<PlacedFeature> TREES_CEDAR_SWAMP = createKey("trees_cedar_swamp");
-	public static final ResourceKey<PlacedFeature> TREES_CEDAR_SWAMP_EXTRA = createKey("trees_cedar_swamp_extra");
-	public static final ResourceKey<PlacedFeature> TREES_CEDAR_RIVER = createKey("trees_cedar_river");
-
 	public static final ResourceKey<PlacedFeature> DWARF_SPRUCE = createKey("dwarf_spruce");
 	public static final ResourceKey<PlacedFeature> DWARF_SPRUCE_THICKET = createKey("dwarf_spruce_thicket");
 	public static final ResourceKey<PlacedFeature> DWARF_SPRUCE_SPARSE = createKey("dwarf_spruce_sparse");
@@ -121,23 +112,6 @@ public class EnvironmentalPlacedFeatures {
 
 	public static final ResourceKey<PlacedFeature> PINE_SLOPES_ROCK = createKey("pine_slopes_rock");
 	public static final ResourceKey<PlacedFeature> PINE_SLOPES_BOULDER = createKey("pine_slopes_boulder");
-
-	public static final ResourceKey<PlacedFeature> MUDDY_SAND = createKey("muddy_sand");
-	public static final ResourceKey<PlacedFeature> CEDAR_BOG_ORE = createKey("cedar_bog_ore");
-	public static final ResourceKey<PlacedFeature> CEDAR_SWAMP_HUMMOCKS = createKey("cedar_swamp_hummocks");
-	public static final ResourceKey<PlacedFeature> MUDDY_EDGES = createKey("muddy_edges");
-	public static final ResourceKey<PlacedFeature> PATCH_CEDAR_SWAMP_FERN = createKey("patch_cedar_swamp_fern");
-	public static final ResourceKey<PlacedFeature> SHRUB_PATCH = createKey("shrub_patch");
-	public static final ResourceKey<PlacedFeature> CEDAR_SWAMP_SHRUB_PATCH = createKey("cedar_swamp_shrub_patch");
-	public static final ResourceKey<PlacedFeature> CEDAR_SWAMP_RIVER_SHRUB_PATCH = createKey("cedar_swamp_river_shrub_patch");
-	public static final ResourceKey<PlacedFeature> TREE_LICHEN = createKey("tree_lichen");
-	public static final ResourceKey<PlacedFeature> TREE_LICHEN_UNCOMMON = createKey("tree_lichen_uncommon");
-	public static final ResourceKey<PlacedFeature> TREE_LICHEN_CEDAR_SWAMP = createKey("tree_lichen_cedar_swamp");
-	public static final ResourceKey<PlacedFeature> SMOOTHCAP_MOSS_CEDAR_SWAMP = createKey("smoothcap_moss_cedar_swamp");
-	public static final ResourceKey<PlacedFeature> PATCH_BROWN_MUSHROOM_CEDAR_SWAMP = createKey("patch_brown_mushroom_cedar_swamp");
-	public static final ResourceKey<PlacedFeature> PATCH_RED_MUSHROOM_CEDAR_SWAMP = createKey("patch_red_mushroom_cedar_swamp");
-	public static final ResourceKey<PlacedFeature> HUGE_BROWN_MUSHROOM_CEDAR_SWAMP = createKey("huge_brown_mushroom_cedar_swamp");
-	public static final ResourceKey<PlacedFeature> HUGE_RED_MUSHROOM_CEDAR_SWAMP = createKey("huge_red_mushroom_cedar_swamp");
 
 	public static final ResourceKey<PlacedFeature> BAMBOO_BLOSSOM_WOODS = createKey("bamboo_blossom_woods");
 	public static final ResourceKey<PlacedFeature> BAMBOO_LIGHT_BLOSSOM_WOODS = createKey("bamboo_light_blossom_woods");
@@ -163,9 +137,6 @@ public class EnvironmentalPlacedFeatures {
 	public static final ResourceKey<PlacedFeature> CATTAILS_DENSE = createKey("cattails_dense");
 	public static final ResourceKey<PlacedFeature> PATCH_SUGAR_CANE_BLOSSOM = createKey("patch_sugar_cane_blossom");
 
-	public static final ResourceKey<PlacedFeature> PATCH_WATERLILY_CEDAR_RIVER = createKey("patch_waterlily_cedar_river");
-	public static final ResourceKey<PlacedFeature> PATCH_WATERLILY_CEDAR_SWAMP = createKey("patch_waterlily_cedar_swamp");
-
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
 		HolderGetter<NoiseParameters> noises = context.lookup(Registries.NOISE);
 
@@ -175,7 +146,6 @@ public class EnvironmentalPlacedFeatures {
 		register(context, PATCH_DUCKWEED, EnvironmentalConfiguredFeatures.PATCH_DUCKWEED, PlacementUtils.countExtra(0, 0.25F, 1), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
 		register(context, PATCH_DUCKWEED_SWAMP, EnvironmentalConfiguredFeatures.PATCH_DUCKWEED, PlacementUtils.countExtra(0, 0.25F, 1), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
 
-		register(context, FLOWER_ESTUARY_MARIGOLD, EnvironmentalConfiguredFeatures.FLOWER_ESTUARY_MARIGOLD, RarityFilter.onAverageOnceEvery(32), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
 		register(context, FLOWER_CORNFLOWER, EnvironmentalConfiguredFeatures.FLOWER_CORNFLOWER, RarityFilter.onAverageOnceEvery(32), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
 		register(context, FLOWER_DIANTHUS, EnvironmentalConfiguredFeatures.FLOWER_DIANTHUS, RarityFilter.onAverageOnceEvery(32), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
 		register(context, FLOWER_BLUEBELL, EnvironmentalConfiguredFeatures.FLOWER_BLUEBELL, RarityFilter.onAverageOnceEvery(32), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
@@ -238,11 +208,6 @@ public class EnvironmentalPlacedFeatures {
 		register(context, TREES_PINE_SLOPES, EnvironmentalConfiguredFeatures.PINE_ON_STONE, treePlacement(PlacementUtils.countExtra(6, 0.1F, 1), ON_STONE_PLACEMENT_FILTER));
 		register(context, TREES_PINE_RIVER, EnvironmentalConfiguredFeatures.TREES_PINE_BARRENS, treePlacement(PlacementUtils.countExtra(7, 0.1F, 1)));
 
-		register(context, CEDAR, EnvironmentalConfiguredFeatures.CEDAR, PlacementUtils.filteredByBlockSurvival(EnvironmentalBlocks.CEDAR_SAPLING.get()));
-		register(context, TREES_CEDAR_SWAMP, EnvironmentalConfiguredFeatures.SWAMPY_CEDAR, ImmutableList.<PlacementModifier>builder().add(CedarSwampTreePlacement.INSTANCE).add(SurfaceWaterDepthFilter.forMaxDepth(0)).add(PlacementUtils.HEIGHTMAP_OCEAN_FLOOR).add(BiomeFilter.biome()).build());
-		register(context, TREES_CEDAR_SWAMP_EXTRA, EnvironmentalConfiguredFeatures.SWAMPY_CEDAR, ImmutableList.<PlacementModifier>builder().add(CedarSwampDarknessPlacement.INSTANCE).add(BiomeFilter.biome()).build());
-		register(context, TREES_CEDAR_RIVER, EnvironmentalConfiguredFeatures.CEDAR_BEES_005, treePlacement(PlacementUtils.countExtra(7, 0.1F, 1)));
-
 		register(context, GRAINY_COARSE_DIRT, EnvironmentalConfiguredFeatures.GRAINY_COARSE_DIRT, CountPlacement.of(56), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
 		register(context, COARSE_DIRT_ON_STONE, EnvironmentalConfiguredFeatures.COARSE_DIRT_ON_STONE, CountPlacement.of(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
 		register(context, SMALL_COARSE_DIRT_ON_STONE, EnvironmentalConfiguredFeatures.SMALL_COARSE_DIRT_ON_STONE, CountPlacement.of(4), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
@@ -257,23 +222,6 @@ public class EnvironmentalPlacedFeatures {
 		register(context, PATCH_CUP_LICHEN, EnvironmentalConfiguredFeatures.PATCH_CUP_LICHEN, RarityFilter.onAverageOnceEvery(22), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
 		register(context, PATCH_CUP_LICHEN_TAIGA, EnvironmentalConfiguredFeatures.PATCH_CUP_LICHEN, RarityFilter.onAverageOnceEvery(22), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
 		register(context, PATCH_CUP_LICHEN_SMALL, EnvironmentalConfiguredFeatures.PATCH_CUP_LICHEN_SMALL, RarityFilter.onAverageOnceEvery(8), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
-
-		register(context, PATCH_CEDAR_SWAMP_FERN, EnvironmentalConfiguredFeatures.PATCH_CEDAR_SWAMP_FERN, RarityFilter.onAverageOnceEvery(4), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
-		register(context, SHRUB_PATCH, EnvironmentalConfiguredFeatures.SHRUB_PATCH, new NoiseDensityPlacement(noises.getOrThrow(EnvironmentalNoiseParameters.SHRUB_DENSITY), 16.0F, 0.5F), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
-		register(context, CEDAR_SWAMP_SHRUB_PATCH, EnvironmentalConfiguredFeatures.CEDAR_SWAMP_SHRUB_PATCH, CedarSwampShrubPlacement.INSTANCE, BiomeFilter.biome());
-		register(context, CEDAR_SWAMP_RIVER_SHRUB_PATCH, EnvironmentalConfiguredFeatures.CEDAR_SWAMP_RIVER_SHRUB_PATCH, new WeirdnessBandPlacement(20, 65, 0.05D, 0.1D, 0.8F, 0.0F, 0.8F, 0.3F), BiomeFilter.biome());
-		register(context, MUDDY_SAND, EnvironmentalConfiguredFeatures.MUDDY_SAND, BiomeFilter.biome());
-		register(context, CEDAR_BOG_ORE, EnvironmentalConfiguredFeatures.CEDAR_BOG_ORE, commonOrePlacement(100, HeightRangePlacement.triangle(VerticalAnchor.absolute(50), VerticalAnchor.absolute(69))));
-		register(context, CEDAR_SWAMP_HUMMOCKS, EnvironmentalConfiguredFeatures.CEDAR_SWAMP_HUMMOCKS);
-		register(context, MUDDY_EDGES, EnvironmentalConfiguredFeatures.MUDDY_EDGES, BiomeFilter.biome());
-		register(context, TREE_LICHEN, EnvironmentalConfiguredFeatures.TREE_LICHEN, BiomeFilter.biome());
-		register(context, TREE_LICHEN_UNCOMMON, EnvironmentalConfiguredFeatures.TREE_LICHEN_UNCOMMON, BiomeFilter.biome());
-		register(context, TREE_LICHEN_CEDAR_SWAMP, EnvironmentalConfiguredFeatures.TREE_LICHEN_CEDAR_SWAMP, BiomeFilter.biome());
-		register(context, SMOOTHCAP_MOSS_CEDAR_SWAMP, EnvironmentalConfiguredFeatures.SMOOTHCAP_MOSS_CEDAR_SWAMP, CedarSwampSmoothcapMossPlacement.INSTANCE, PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
-		register(context, PATCH_BROWN_MUSHROOM_CEDAR_SWAMP, VegetationFeatures.PATCH_BROWN_MUSHROOM, new CedarSwampMushroomPlacement(false, false), BiomeFilter.biome());
-		register(context, PATCH_RED_MUSHROOM_CEDAR_SWAMP, VegetationFeatures.PATCH_RED_MUSHROOM, new CedarSwampMushroomPlacement(true, false), BiomeFilter.biome());
-		register(context, HUGE_BROWN_MUSHROOM_CEDAR_SWAMP, EnvironmentalConfiguredFeatures.COMPACT_HUGE_BROWN_MUSHROOM, new CedarSwampMushroomPlacement(false, true), BiomeFilter.biome());
-		register(context, HUGE_RED_MUSHROOM_CEDAR_SWAMP, TreeFeatures.HUGE_RED_MUSHROOM, new CedarSwampMushroomPlacement(true, true), BiomeFilter.biome());
 
 		register(context, PINE_SLOPES_ROCK, EnvironmentalConfiguredFeatures.STONE_ROCK, CountPlacement.of(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
 		register(context, PINE_SLOPES_BOULDER, EnvironmentalConfiguredFeatures.PINE_SLOPES_BOULDER, CountPlacement.of(1), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
@@ -301,9 +249,6 @@ public class EnvironmentalPlacedFeatures {
 		register(context, CATTAILS, EnvironmentalConfiguredFeatures.CATTAILS, RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
 		register(context, CATTAILS_DENSE, EnvironmentalConfiguredFeatures.CATTAILS_DENSE, RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
 		register(context, PATCH_SUGAR_CANE_BLOSSOM, EnvironmentalConfiguredFeatures.PATCH_SUGAR_CANE, RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
-
-		register(context, PATCH_WATERLILY_CEDAR_RIVER, VegetationFeatures.PATCH_WATERLILY, new NoiseDensityPlacement(noises.getOrThrow(EnvironmentalNoiseParameters.CEDAR_RIVER_WATERLILY_DENSITY), 1.0F, 1.333F), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
-		register(context, PATCH_WATERLILY_CEDAR_SWAMP, VegetationFeatures.PATCH_WATERLILY, WeirdnessBandPlacement.riverConstant(2, 0.0333D, 0.1D, 0.5F), BiomeFilter.biome());
 	}
 
 	private static ImmutableList<PlacementModifier> treePlacement(PlacementModifier modifier, PlacementModifier... extraModifiers) {

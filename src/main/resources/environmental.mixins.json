@@ -5,7 +5,6 @@
   "minVersion": "0.8",
   "refmap": "environmental.refmap.json",
   "mixins": [
-    "AlterGroundDecoratorMixin",
     "BlockBehaviourMixin",
     "BlockColumnFeatureMixin",
     "CarvedPumpkinBlockMixin",
@@ -20,7 +19,6 @@
     "MuleMixin",
     "PigMixin",
     "PinkPetalsBlockMixin",
-    "PointedDripstoneBlockMixin",
     "SurfaceSystemMixin"
   ],
   "client": [

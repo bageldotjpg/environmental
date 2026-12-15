@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_shelf_inventory",
-  "textures": {
-    "all": "environmental:block/cedar_shelf",
-    "particle": "environmental:block/stripped_cedar_log"
-  }
-}

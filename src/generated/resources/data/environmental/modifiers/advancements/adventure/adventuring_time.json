@@ -36,38 +36,6 @@
             },
             "trigger": "minecraft:location"
           },
-          "environmental:cedar_river": {
-            "conditions": {
-              "player": [
-                {
-                  "condition": "minecraft:entity_properties",
-                  "entity": "this",
-                  "predicate": {
-                    "location": {
-                      "biomes": "environmental:cedar_river"
-                    }
-                  }
-                }
-              ]
-            },
-            "trigger": "minecraft:location"
-          },
-          "environmental:cedar_swamp": {
-            "conditions": {
-              "player": [
-                {
-                  "condition": "minecraft:entity_properties",
-                  "entity": "this",
-                  "predicate": {
-                    "location": {
-                      "biomes": "environmental:cedar_swamp"
-                    }
-                  }
-                }
-              ]
-            },
-            "trigger": "minecraft:location"
-          },
           "environmental:marsh": {
             "conditions": {
               "player": [
@@ -190,12 +158,6 @@
           ],
           [
             "environmental:pine_slopes"
-          ],
-          [
-            "environmental:cedar_swamp"
-          ],
-          [
-            "environmental:cedar_river"
           ]
         ],
         "should_replace_requirements": false
